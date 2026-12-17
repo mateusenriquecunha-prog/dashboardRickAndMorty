@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 
 // Traduz o status
@@ -44,6 +45,17 @@ function Personagens() {
   const [busca, setBusca] = useState("");
   const [pagina, setPagina] = useState(1);
   const [totalPaginas, setTotalPaginas] = useState(1);
+
+  // Trata erros no carregamento das imagens
+  function tratarErroImagem(e) {
+    e.currentTarget.style.display = "none";
+
+    const mensagem = document.createElement("p");
+    mensagem.textContent = "Imagem indisponível";
+    mensagem.className = "imagem-indisponivel";
+
+    e.currentTarget.parentElement.appendChild(mensagem);
+  }
 
   // Busca os personagens na API
   useEffect(() => {
@@ -143,6 +155,7 @@ function Personagens() {
                   <img
                     src={personagem.image}
                     alt={personagem.name}
+                    onError={tratarErroImagem}
                   />
 
                   <h2>{personagem.name}</h2>

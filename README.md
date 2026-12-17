@@ -8,10 +8,12 @@ A ideia é permitir que o usuário consulte essas informações, pesquise por pe
 
 ## Tecnologias utilizadas
 
-- React
+- React 19.3.1
+- React DOM 19.3.1
+- React Router DOM 7.18.8
 - JavaScript
 - CSS
-- Vite
+- Vite 8.4.3
 - Node.js v24.21.0
 - npm 11.19.0
 - Rick and Morty API
