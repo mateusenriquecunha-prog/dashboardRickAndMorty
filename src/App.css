@@ -1,0 +1,219 @@
+
+/* CONFIGURAÇÃO GERAL */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101813;
+  color: #f1f5f2;
+  font-family: Arial, sans-serif;
+}
+
+/* TÍTULO PRINCIPAL */
+h1 {
+  text-align: center;
+  color: #f1f5f2;
+  font-size: 42px;
+  margin: 25px 0;
+}
+
+/* MENU */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 20px 0;
+}
+
+nav a {
+  color: #dce8df;
+  text-decoration: none;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #97f542;
+}
+
+/* PESQUISA */
+input {
+  display: block;
+  margin: 20px auto;
+  padding: 12px 16px;
+  width: 280px;
+  max-width: 90%;
+  background: #202923;
+  color: white;
+  border: 1px solid #526b53;
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #97f542;
+  box-shadow: 0 0 8px #97f54255;
+}
+
+input::placeholder {
+  color: #a4afa6;
+}
+
+/* LISTA DE PERSONAGENS */
+.lista-personagens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 25px;
+  max-width: 1450px;
+  margin: auto;
+}
+
+/* CARDS DE PERSONAGENS */
+.card-personagem {
+  background: #242c27;
+  border: 1px solid #405b43;
+  border-top: 4px solid #97f542;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card-personagem:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 18px #97f54222;
+}
+
+.card-personagem img {
+  width: 100%;
+  border-radius: 10px;
+  display: block;
+}
+
+.card-personagem h2 {
+  color: #f1f5f2;
+  margin: 12px 0;
+}
+
+.card-personagem p {
+  color: #b9c3bb;
+  margin: 8px 0;
+  line-height: 1.4;
+}
+
+/* PAGINAÇÃO */
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 25px;
+}
+
+.paginacao button {
+  background: #202923;
+  color: #eaf2eb;
+  border: 1px solid #526b53;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.paginacao button:hover:not(:disabled) {
+  background: #97f542;
+  color: #101813;
+  border-color: #97f542;
+}
+
+.paginacao button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* LISTA DE EPISÓDIOS */
+.lista-episodios {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 25px;
+  max-width: 1450px;
+  margin: auto;
+}
+
+/* CARDS DE EPISÓDIOS */
+.card-episodio {
+  background: #242c27;
+  border: 1px solid #405b43;
+  border-top: 4px solid #35c9d0;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card-episodio:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 18px #35c9d022;
+}
+
+.card-episodio h2 {
+  color: #f1f5f2;
+  margin-bottom: 15px;
+}
+
+.card-episodio p {
+  color: #b9c3bb;
+  margin: 8px 0;
+}
+
+/* RESPONSIVIDADE */
+
+/* TABLETS */
+@media (max-width: 1024px) {
+  .lista-personagens,
+  .lista-episodios {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  nav {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    font-size: 16px;
+  }
+
+  .lista-personagens,
+  .lista-episodios {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 15px;
+  }
+
+  .card-personagem,
+  .card-episodio {
+    padding: 14px;
+  }
+
+  .card-personagem img {
+    max-width: 300px;
+    margin: auto;
+  }
+
+  .paginacao {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
